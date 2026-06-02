@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Peptide Index — A Factual Reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0e0f0d;
+    --bg-2:#151714;
+    --panel:#1a1c18;
+    --panel-2:#202320;
+    --ink:#e9e7df;
+    --ink-soft:#b4b2a7;
+    --ink-faint:#7d7c72;
+    --line:#2c2e29;
+    --line-soft:#24261f;
+    --acid:#c7f04a;
+    --acid-dim:#9bbf3a;
+    --rust:#d98a4f;
+    --sky:#7fb4d4;
+    --rose:#d98aa0;
+    --violet:#a99ad9;
+    --serif:'Newsreader',Georgia,serif;
+    --mono:'IBM Plex Mono',monospace;
+    --sans:'IBM Plex Sans',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--acid);color:#0e0f0d}
+
+  /* ---- grain / atmosphere ---- */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:radial-gradient(circle at 18% 12%, rgba(199,240,74,.05), transparent 42%),
+                     radial-gradient(circle at 84% 78%, rgba(127,180,212,.045), transparent 46%);
+  }
+  body::after{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.025;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---- layout shell ---- */
+  .shell{position:relative;z-index:1;display:grid;grid-template-columns:286px 1fr;min-height:100vh}
+
+  /* ---- sidebar ---- */
+  aside{
+    position:sticky;top:0;height:100vh;overflow-y:auto;
+    background:linear-gradient(180deg,var(--bg-2),#101210);
+    border-right:1px solid var(--line);
+    padding:26px 0 60px;
+    scrollbar-width:thin;scrollbar-color:var(--line) transparent;
+  }
+  aside::-webkit-scrollbar{width:7px}
+  aside::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
+  .brand{padding:0 22px 20px;border-bottom:1px solid var(--line-soft);margin-bottom:8px}
+  .brand .mark{
+    font-family:var(--mono);font-size:10px;letter-spacing:.34em;color:var(--acid);
+    text-transform:uppercase;display:block;margin-bottom:9px;
+  }
+  .brand h1{
+    font-family:var(--serif);font-weight:500;font-size:25px;line-height:1.08;letter-spacing:-.01em;
+    cursor:pointer;color:var(--ink);
+  }
+  .brand h1 em{font-style:italic;color:var(--acid-dim)}
+  .brand p{font-size:11.5px;color:var(--ink-faint);margin-top:7px;font-family:var(--mono);letter-spacing:.02em}
+
+  .navgroup{margin-top:14px}
+  .navgroup>.gh{
+    display:flex;align-items:center;gap:9px;
+    padding:7px 22px 6px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--ink-faint);
+  }
+  .navgroup>.gh .dot{width:6px;height:6px;border-radius:50%;flex:none}
+  .nav-a .dot{background:var(--acid)}
+  .nav-b .dot{background:var(--sky)}
+  .nav-c .dot{background:var(--rust)}
+  .nav-d .dot{background:var(--violet)}
+  .nav-e .dot{background:var(--rose)}
+  .nav-f .dot{background:#d6c24a}
+  .nav-g .dot{background:#7ec9a6}
+
+  .navgroup a{
+    display:flex;align-items:baseline;gap:8px;
+    padding:6px 22px 6px 36px;color:var(--ink-soft);text-decoration:none;
+    font-size:13.5px;border-left:2px solid transparent;transition:.16s;
+  }
+  .navgroup a .hsh{color:var(--ink-faint);font-family:var(--mono);font-size:12px}
+  .navgroup a:hover{background:var(--panel);color:var(--ink);border-left-color:var(--line)}
+  .navgroup a.active{background:var(--panel-2);color:var(--acid);border-left-color:var(--acid)}
+  .navgroup a.active .hsh{color:var(--acid-dim)}
+
+  .side-foot{padding:22px 22px 0;margin-top:20px;border-top:1px solid var(--line-soft)}
+  .side-foot a{display:block;color:var(--ink-faint);font-size:12px;text-decoration:none;padding:4px 0;font-family:var(--mono)}
+  .side-foot a:hover{color:var(--acid-dim)}
+
+  /* ---- main ---- */
+  main{min-width:0;padding:0 0 120px}
+  .wrap{max-width:820px;margin:0 auto;padding:0 40px}
+
+  /* ---- topbar (mobile) ---- */
+  .topbar{display:none}
+
+  /* ---- hero ---- */
+  .hero{padding:74px 0 52px;border-bottom:1px solid var(--line)}
+  .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--acid-dim);margin-bottom:22px}
+  .hero h2{
+    font-family:var(--serif);font-weight:400;font-size:clamp(34px,5.4vw,58px);line-height:1.02;letter-spacing:-.02em;color:var(--ink);
+  }
+  .hero h2 em{font-style:italic;color:var(--acid)}
+  .hero .lede{font-family:var(--serif);font-size:clamp(17px,2.1vw,20px);color:var(--ink-soft);margin-top:26px;max-width:660px;line-height:1.55}
+  .hero .lede strong{color:var(--ink);font-weight:600}
+
+  .principles{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:44px}
+  .principles div{background:var(--bg);padding:20px 18px}
+  .principles h4{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--acid-dim);margin-bottom:9px}
+  .principles p{font-size:13px;color:var(--ink-soft);line-height:1.5}
+
+  /* ---- evidence legend ---- */
+  .legend{padding:46px 0;border-bottom:1px solid var(--line)}
+  .legend>.lbl{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:20px}
+  .tiers{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .tier{display:flex;gap:13px;align-items:flex-start;padding:15px 16px;background:var(--panel);border:1px solid var(--line);border-radius:3px}
+  .tier .badge{flex:none;margin-top:1px}
+  .tier p{font-size:12.5px;color:var(--ink-soft);line-height:1.5}
+  .tier p b{color:var(--ink);font-weight:600;display:block;margin-bottom:2px;font-family:var(--sans)}
+
+  .badge{
+    display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10px;
+    letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:3px;font-weight:600;white-space:nowrap;
+  }
+  .badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+  .t-approved{background:rgba(199,240,74,.12);color:var(--acid)}
+  .t-human{background:rgba(127,180,212,.13);color:var(--sky)}
+  .t-mixed{background:rgba(217,138,79,.13);color:var(--rust)}
+  .t-pre{background:rgba(169,154,217,.13);color:var(--violet)}
+  .t-caution{background:rgba(217,138,160,.14);color:var(--rose)}
+
+  /* ---- section group header ---- */
+  .group-head{padding:64px 0 8px}
+  .group-head .gnum{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--ink-faint)}
+  .group-head h3{font-family:var(--serif);font-weight:500;font-size:30px;letter-spacing:-.01em;margin-top:8px;display:flex;align-items:center;gap:13px}
+  .group-head h3 .gdot{width:11px;height:11px;border-radius:50%}
+  .group-head p{color:var(--ink-soft);font-size:14.5px;margin-top:10px;max-width:640px}
+
+  /* ---- peptide entry ---- */
+  .entry{padding:40px 0;border-bottom:1px solid var(--line-soft);scroll-margin-top:20px}
+  .entry-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
+  .entry-id{flex:1;min-width:240px}
+  .entry-id .aka{font-family:var(--mono);font-size:11px;color:var(--ink-faint);letter-spacing:.04em;margin-bottom:6px}
+  .entry-id h4{font-family:var(--serif);font-weight:500;font-size:27px;letter-spacing:-.01em;color:var(--ink)}
+  .entry-id h4 .hsh{color:var(--acid-dim);font-family:var(--mono);font-size:18px;margin-right:4px}
+  .entry-badges{display:flex;flex-direction:column;gap:7px;align-items:flex-end}
+
+  .specs{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);margin:22px 0 24px}
+  .specs div{background:var(--bg-2);padding:11px 13px}
+  .specs dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:4px}
+  .specs dd{font-size:13px;color:var(--ink);line-height:1.35}
+
+  .entry h5{
+    font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--acid-dim);
+    margin:26px 0 11px;display:flex;align-items:center;gap:10px;
+  }
+  .entry h5::after{content:"";flex:1;height:1px;background:var(--line-soft)}
+  .entry p{font-size:15px;color:var(--ink-soft);margin-bottom:13px;line-height:1.65}
+  .entry p strong{color:var(--ink);font-weight:600}
+  .entry .lead-p{color:var(--ink);font-size:15.5px}
+
+  .findings{list-style:none;margin:6px 0 14px}
+  .findings li{
+    position:relative;padding:10px 0 10px 26px;font-size:14px;color:var(--ink-soft);
+    border-bottom:1px solid var(--line-soft);line-height:1.55;
+  }
+  .findings li:last-child{border-bottom:none}
+  .findings li::before{
+    content:"";position:absolute;left:4px;top:17px;width:7px;height:7px;border:1.5px solid var(--acid-dim);border-radius:50%;
+  }
+  .findings li b{color:var(--ink);font-weight:600}
+  .findings li .src{font-family:var(--mono);font-size:11px;color:var(--ink-faint);display:block;margin-top:3px}
+
+  .callout{
+    border-left:2px solid var(--rust);background:rgba(217,138,79,.06);
+    padding:14px 16px;margin:16px 0;border-radius:0 3px 3px 0;
+  }
+  .callout.warn{border-left-color:var(--rose);background:rgba(217,138,160,.07)}
+  .callout.note{border-left-color:var(--sky);background:rgba(127,180,212,.06)}
+  .callout .ct{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px;color:var(--rust)}
+  .callout.warn .ct{color:var(--rose)}
+  .callout.note .ct{color:var(--sky)}
+  .callout p{font-size:13.5px;color:var(--ink-soft);margin:0;line-height:1.55}
+  .callout p strong{color:var(--ink)}
+
+  /* ---- pros / cons ---- */
+  .pc{
+    display:grid;grid-template-columns:1fr 1fr;gap:1px;
+    background:var(--line);border:1px solid var(--line);border-radius:4px;
+    margin:24px 0 4px;overflow:hidden;
+  }
+  .pc-col{background:var(--bg-2);padding:17px 18px 19px}
+  .pc-pro{background:linear-gradient(180deg,rgba(199,240,74,.05),var(--bg-2) 60%)}
+  .pc-con{background:linear-gradient(180deg,rgba(217,138,160,.055),var(--bg-2) 60%)}
+  .pc-head{
+    display:flex;align-items:center;gap:9px;
+    font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;
+    margin-bottom:13px;padding-bottom:11px;border-bottom:1px solid var(--line-soft);
+  }
+  .pc-pro .pc-head{color:var(--acid)}
+  .pc-con .pc-head{color:var(--rose)}
+  .pc-sign{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:18px;height:18px;border-radius:50%;font-size:13px;font-weight:700;flex:none;
+  }
+  .pc-pro .pc-sign{background:rgba(199,240,74,.16);color:var(--acid)}
+  .pc-con .pc-sign{background:rgba(217,138,160,.16);color:var(--rose)}
+  .pc-col ul{list-style:none}
+  .pc-col li{
+    position:relative;padding:7px 0 7px 19px;font-size:13.3px;line-height:1.5;
+    color:var(--ink-soft);border-bottom:1px solid var(--line-soft);
+  }
+  .pc-col li:last-child{border-bottom:none}
+  .pc-col li::before{position:absolute;left:2px;top:7px;font-family:var(--mono);font-size:13px;font-weight:600}
+  .pc-pro li::before{content:"+";color:var(--acid-dim)}
+  .pc-con li::before{content:"–";color:var(--rose)}
+  .pc-foot{
+    grid-column:1 / -1;background:var(--panel);border-top:1px solid var(--line);
+    padding:11px 18px;font-size:11.5px;color:var(--ink-faint);line-height:1.5;font-style:italic;
+  }
+
+  /* ---- methodology / safety pages content ---- */
+  .longread h3{font-family:var(--serif);font-weight:500;font-size:24px;margin:38px 0 12px;letter-spacing:-.01em}
+  .longread h3:first-child{margin-top:8px}
+  .longread p{font-size:15px;color:var(--ink-soft);margin-bottom:14px;line-height:1.68}
+  .longread p strong{color:var(--ink);font-weight:600}
+  .longread ul{margin:4px 0 16px;padding-left:0;list-style:none}
+  .longread ul li{position:relative;padding:7px 0 7px 22px;font-size:14.5px;color:var(--ink-soft);line-height:1.55}
+  .longread ul li::before{content:"—";position:absolute;left:0;color:var(--acid-dim)}
+
+  /* ---- footer ---- */
+  .footer{padding:60px 0 0;margin-top:30px;border-top:1px solid var(--line)}
+  .footer .big{font-family:var(--serif);font-size:20px;color:var(--ink-soft);max-width:620px;line-height:1.5}
+  .footer .meta{font-family:var(--mono);font-size:11.5px;color:var(--ink-faint);margin-top:28px;line-height:1.9;letter-spacing:.02em}
+  .footer .meta a{color:var(--acid-dim);text-decoration:none}
+
+  .refs{margin-top:30px;background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:22px 24px}
+  .refs h4{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:14px}
+  .refs ol{padding-left:18px;color:var(--ink-faint)}
+  .refs li{font-size:11.5px;line-height:1.7;margin-bottom:7px;font-family:var(--mono);word-break:break-word}
+  .refs li a{color:var(--acid-dim);text-decoration:none}
+  .refs li a:hover{text-decoration:underline}
+
+  /* views */
+  .view{display:none}
+  .view.show{display:block;animation:fade .3s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  /* ---- mobile ---- */
+  @media(max-width:880px){
+    .shell{grid-template-columns:1fr}
+    aside{position:fixed;left:0;top:0;width:280px;z-index:50;transform:translateX(-100%);transition:.28s;box-shadow:0 0 40px rgba(0,0,0,.5)}
+    aside.open{transform:none}
+    .topbar{
+      display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:40;
+      background:var(--bg-2);border-bottom:1px solid var(--line);padding:13px 20px;
+    }
+    .topbar .tb-title{font-family:var(--serif);font-size:18px}
+    .topbar .tb-title em{font-style:italic;color:var(--acid-dim)}
+    .burger{background:none;border:1px solid var(--line);color:var(--ink);border-radius:4px;padding:8px 11px;font-family:var(--mono);font-size:12px;cursor:pointer}
+    .wrap{padding:0 22px}
+    .principles{grid-template-columns:1fr}
+    .tiers{grid-template-columns:1fr}
+    .specs{grid-template-columns:1fr 1fr}
+    .pc{grid-template-columns:1fr}
+    .scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:45;display:none}
+    .scrim.show{display:block}
+    .hero{padding:44px 0 38px}
+  }
+  @media(max-width:480px){
+    .specs{grid-template-columns:1fr}
+    .entry-badges{align-items:flex-start;flex-direction:row;flex-wrap:wrap}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="tb-title">The Peptide <em>Index</em></div>
+  <button class="burger" onclick="toggleNav()">≡ Menu</button>
+</div>
+<div class="scrim" id="scrim" onclick="toggleNav()"></div>
+
+<div class="shell">
+  <!-- ============ SIDEBAR ============ -->
+  <aside id="aside">
+    <div class="brand">
+      <span class="mark">Research Reference</span>
+      <h1 onclick="go('home')">The Peptide <em>Index</em></h1>
+      <p>Evidence, not advocacy.</p>
+    </div>
+
+    <nav id="nav"><!-- injected --></nav>
+
+    <div class="side-foot">
+      <a onclick="go('methods')">↳ How evidence is graded</a>
+      <a onclick="go('safety')">↳ Safety &amp; regulatory status</a>
+      <a onclick="go('refs')">↳ References &amp; sources</a>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main>
+    <!-- HOME / INDEX VIEW -->
+    <div class="view show" id="view-home">
+      <div class="wrap">
+        <section class="hero">
+          <div class="kicker">A factual reference · last compiled June 2026</div>
+          <h2>What the research <em>actually says</em> about peptides.</h2>
+          <p class="lede">This is a reference library, not a recommendation engine. Each entry summarizes the published science for a single compound — <strong>mechanism, the strongest available evidence, the gaps, and the documented risks</strong> — and labels how strong that evidence really is. Nothing here tells you what to do. It tells you what is known, what is unknown, and how confident the literature lets you be.</p>
+
+          <div class="principles">
+            <div>
+              <h4>01 / Sourced</h4>
+              <p>Claims trace to primary literature — peer-reviewed trials, PubMed-indexed studies, and regulatory documents — cited at the foot of the page.</p>
+            </div>
+            <div>
+              <h4>02 / Graded</h4>
+              <p>Every compound carries an evidence tier, from FDA-approved drugs down to compounds studied only in cells and animals.</p>
+            </div>
+            <div>
+              <h4>03 / Unweighted</h4>
+              <p>No compound is sold, ranked, or steered. Benefits and harms are presented with equal seriousness so you can judge for yourself.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="legend">
+          <div class="lbl">The evidence tiers — read these first</div>
+          <div class="tiers">
+            <div class="tier">
+              <span class="badge t-approved">Approved</span>
+              <p><b>FDA-approved drug</b>Passed controlled human trials and regulatory review for at least one specific condition. The strongest tier here.</p>
+            </div>
+            <div class="tier">
+              <span class="badge t-human">Human data</span>
+              <p><b>Tested in people</b>Has real clinical or pharmacology trials in humans, but is not an approved consumer drug for the uses people seek.</p>
+            </div>
+            <div class="tier">
+              <span class="badge t-mixed">Mixed / limited</span>
+              <p><b>Thin or conflicting</b>Some human data exists but results are small, inconsistent, or concentrated in a few labs. Treat conclusions as provisional.</p>
+            </div>
+            <div class="tier">
+              <span class="badge t-pre">Preclinical</span>
+              <p><b>Cells &amp; animals only</b>Mechanistically interesting, but human efficacy and safety are essentially unstudied. Extrapolation is speculative.</p>
+            </div>
+            <div class="tier">
+              <span class="badge t-caution">Safety concern</span>
+              <p><b>Documented harm</b>Regulators have issued warnings, or the literature records serious adverse events. Risk is not theoretical.</p>
+            </div>
+            <div class="tier">
+              <span class="badge t-human">Note</span>
+              <p><b>"For research use only"</b>A label most of these carry. It means no agency has verified them as safe or effective for human use — not that they're certified safe.</p>
+            </div>
+          </div>
+        </section>
+
+        <div id="catalog"><!-- injected --></div>
+
+        <div class="footer wrap" style="padding-left:0;padding-right:0">
+          <p class="big">A mechanism in a petri dish is a hypothesis, not a benefit. Most of the compounds catalogued here have never completed a large human trial for the purposes they're marketed toward. That uncertainty is itself a finding — and the honest center of this reference.</p>
+          <p class="meta">
+            Compiled from peer-reviewed literature, PubMed, ClinicalTrials.gov, and regulatory sources · June 2026<br>
+            Educational reference only — not medical advice, not an endorsement, not a protocol.<br>
+            Many compounds described are not approved for human use. Consult a licensed clinician before any medical decision.<br>
+            <a onclick="go('refs')">View full reference list →</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- METHODS VIEW -->
+    <div class="view" id="view-methods">
+      <div class="wrap">
+        <section class="hero">
+          <div class="kicker">Methodology</div>
+          <h2>How this reference <em>grades evidence.</em></h2>
+          <p class="lede">The single most important thing to understand about peptide research is that <strong>"a study exists" and "this works in humans" are very different claims.</strong> This page explains the ladder of evidence used throughout the index.</p>
+        </section>
+        <section class="longread" style="padding:40px 0">
+          <h3>The hierarchy, plainly</h3>
+          <p>Scientific confidence isn't binary. A claim supported by a large randomized controlled trial deserves more weight than the same claim supported only by a mouse study. The tiers used here roughly track the standard evidence hierarchy used in medicine:</p>
+          <ul>
+            <li><strong>Regulatory approval</strong> sits at the top. To approve a drug, an agency like the FDA reviews controlled human trials demonstrating that benefits outweigh harms for a defined condition. Only one compound in this index — elamipretide / SS-31 — has reached this bar, and only for a single rare disease.</li>
+            <li><strong>Human clinical / pharmacology data</strong> means the compound has been put into people under study conditions. This is meaningful, but a 12-person pharmacokinetic study from 2006 is not the same as a definitive efficacy trial.</li>
+            <li><strong>Mixed or limited human data</strong> covers compounds where the human evidence is small, contradictory, or comes overwhelmingly from a single research group. Independent replication is the missing ingredient.</li>
+            <li><strong>Preclinical</strong> means cells (<em>in vitro</em>) and animals (<em>in vivo</em>) only. The majority of "healing" and "longevity" peptides live here. Animal results frequently fail to reproduce in humans — this is the norm in drug development, not the exception.</li>
+          </ul>
+
+          <h3>Why "it activates pathway X" can mislead</h3>
+          <p>Marketing copy leans heavily on mechanism: a peptide "activates AMPK," "upregulates VEGF," "stimulates telomerase." These statements are often true in a dish. But a mechanism is a <em>hypothesis</em> about why something might help — not evidence that it does, at a safe dose, in a living person, without offsetting harms. Many drugs with beautiful mechanisms fail in trials. This index reports mechanisms because they're real and interesting, but never treats them as a substitute for outcomes.</p>
+
+          <h3>The single-lab problem</h3>
+          <p>Several popular compounds — BPC-157 and epitalon are the clearest examples — rest on research that originates largely from one laboratory or one research tradition, sometimes with the lead investigator holding patents or commercial interests. That doesn't make the findings wrong. It does mean the most important validation step in science, <strong>independent replication by groups with nothing to gain</strong>, has often not happened. Where this is the case, the index says so explicitly.</p>
+
+          <h3>"Research use only" is a legal status, not a safety rating</h3>
+          <p>Most of these peptides are sold with the label "for research use only" or "not for human consumption." This phrasing is a regulatory and liability mechanism. It does <strong>not</strong> mean the product has been tested and found safe; it means the opposite — that no agency has evaluated it for human use at all. Products sold this way also have no guarantee of purity, identity, or dose accuracy, which is its own category of risk discussed on the safety page.</p>
+
+          <h3>What this index does not do</h3>
+          <ul>
+            <li>It does not provide dosing protocols, sourcing, or administration instructions.</li>
+            <li>It does not tell you whether to use a compound. That is a decision for you and a qualified clinician.</li>
+            <li>It does not assume your intent — research, curiosity, or otherwise — and it does not moralize about it.</li>
+            <li>It does not inflate weak evidence to seem encouraging, or bury real risks to seem balanced. Balance means proportion, not false equivalence.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <!-- SAFETY VIEW -->
+    <div class="view" id="view-safety">
+      <div class="wrap">
+        <section class="hero">
+          <div class="kicker">Safety &amp; regulatory context</div>
+          <h2>The risks that apply <em>across the board.</em></h2>
+          <p class="lede">Beyond each compound's specific profile, several risks attach to this entire category. They're easy to overlook because they're not about any single molecule — they're about how these substances reach people.</p>
+        </section>
+        <section class="longread" style="padding:40px 0">
+          <h3>Product quality is unverified</h3>
+          <p>Because these are largely sold outside the regulated drug supply, what's in the vial is not guaranteed. Independent testing of gray-market peptides has repeatedly found products that are underdosed, overdosed, degraded, mislabeled, or contaminated with bacterial residue (endotoxin) from non-sterile manufacturing. A compound can have a clean safety record in a clinical study using pharmaceutical-grade material and still cause harm when the actual product is impure. This risk is independent of whatever the peptide itself does.</p>
+
+          <h3>Injection carries its own hazards</h3>
+          <p>Most of these are injected. Non-sterile technique or contaminated material can cause local infections, abscesses, or systemic infection. Reconstitution errors can produce wrong doses. These are mechanical risks that exist regardless of the molecule.</p>
+
+          <h3>Growth-signaling peptides share a theoretical concern</h3>
+          <p>A large fraction of this catalog works by raising growth hormone and IGF-1 (the GHRH analogs, the secretagogues, IGF-1 LR3) or by activating growth and proliferation pathways. Elevated IGF-1 and chronic growth signaling have a complicated, long-debated relationship with cancer risk and glucose metabolism. For short medical courses in studied populations this may be manageable; for indefinite self-directed use the long-term picture is genuinely unknown. Telomerase activators (epitalon) raise a parallel question, since most cancers reactivate telomerase. None of this proves these compounds cause cancer — it means the long-term oncological safety has not been established, and that gap deserves weight.</p>
+
+          <h3>Sport and employment consequences</h3>
+          <p>Many of these — growth hormone secretagogues, IGF-1 analogs, GHRH analogs, MOTS-c, and others — are prohibited by the World Anti-Doping Agency and most athletic governing bodies. Some are explicitly barred for military service members. A clean intent doesn't prevent a positive test.</p>
+
+          <h3>Drug interactions and individual risk</h3>
+          <p>Compounds affecting glucose (the GH secretagogues, notably MK-677) can matter a great deal for anyone pre-diabetic or diabetic. Compounds affecting fluid balance, blood pressure, or pigmentation interact with existing conditions. People with a personal or family history of cancer, kidney disease, or cardiovascular disease face elevated and specific risks with several of these. This is exactly the kind of judgment a clinician exists to make.</p>
+
+          <div class="callout warn">
+            <div class="ct">The honest summary</div>
+            <p>For most compounds in this index, the truthful statement is: <strong>mechanistically plausible, preclinically interesting, and inadequately tested for long-term human safety.</strong> That is neither an endorsement nor a condemnation. It is the current state of the evidence, and it should inform any decision rather than be argued away in either direction.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- REFERENCES VIEW -->
+    <div class="view" id="view-refs">
+      <div class="wrap">
+        <section class="hero">
+          <div class="kicker">Sources</div>
+          <h2>References &amp; <em>primary literature.</em></h2>
+          <p class="lede">Key peer-reviewed studies, regulatory documents, and reviews underpinning this index. Where possible these link to PubMed, the journal of record, or the issuing agency.</p>
+        </section>
+        <div class="refs" style="margin:40px 0">
+          <h4>Cited & background sources</h4>
+          <ol id="reflist"><!-- injected --></ol>
+        </div>
+        <p class="longread" style="font-size:13px;color:var(--ink-faint)">Secondary educational and commercial sources were consulted to locate primary literature but are not relied upon for factual claims; all substantive claims trace to the peer-reviewed studies, trials, and regulatory documents listed above.</p>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+/* ============================================================
+   PEPTIDE INDEX — DATA
+   Tiers: approved | human | mixed | pre | caution
+   Every factual claim is traceable to the references list.
+   ============================================================ */
+
+const TIER_LABEL = {
+  approved: ['Approved', 't-approved'],
+  human:    ['Human data', 't-human'],
+  mixed:    ['Mixed / limited', 't-mixed'],
+  pre:      ['Preclinical', 't-pre'],
+  caution:  ['Safety concern', 't-caution'],
+};
+
+const GROUPS = [
+  {
+    id:'gh', cls:'nav-a', color:'var(--acid)', num:'Group 01',
+    title:'Growth Hormone & IGF', icon:'🧬',
+    blurb:'Compounds that raise growth hormone and IGF-1 — either by mimicking the hormone that triggers GH release (GHRH analogs), by mimicking ghrelin (secretagogues), or by acting as IGF-1 directly. The most studied family here, but mostly in short trials.'
+  },
+  {
+    id:'heal', cls:'nav-b', color:'var(--sky)', num:'Group 02',
+    title:'Healing, Recovery & Immune', icon:'🩹',
+    blurb:'Peptides studied for tissue repair, wound healing, and inflammation. Almost all the evidence is preclinical — striking results in animals, near-absent human trials. Popular in injury-recovery circles well ahead of the data.'
+  },
+  {
+    id:'long', cls:'nav-c', color:'var(--rust)', num:'Group 03',
+    title:'Longevity & Mitochondrial', icon:'⏳',
+    blurb:'Compounds aimed at cellular aging and mitochondrial function — telomerase, energy metabolism, and the inner machinery of the cell. Ranges from one FDA-approved drug to compounds resting on a single research lineage.'
+  },
+  {
+    id:'cog', cls:'nav-e', color:'var(--rose)', num:'Group 04',
+    title:'Cognitive & Mood', icon:'🧠',
+    blurb:'Neuroactive peptides studied for cognition, attention, and anxiety. The two leading compounds are approved medicines in Russia but unrecognized by Western regulators — a striking East/West evidence gap.'
+  },
+  {
+    id:'sleep', cls:'nav-f', color:'#d6c24a', num:'Group 05',
+    title:'Sleep & Circadian', icon:'🌙',
+    blurb:'Peptides studied for their effect on sleep architecture and circadian rhythm. The flagship compound has been studied for half a century with results that remain, candidly, inconsistent.'
+  },
+  {
+    id:'cos', cls:'nav-d', color:'var(--violet)', num:'Group 06',
+    title:'Cosmetic, Skin & Hair', icon:'✨',
+    blurb:'Compounds used for pigmentation and skin. This group contains both a well-characterized regenerative peptide and one of the clearest safety-warning cases in the entire index.'
+  },
+];
+
+const PEPTIDES = [
+
+/* =================== GROUP 1 — GH & IGF =================== */
+{
+  group:'gh', slug:'cjc-1295', name:'CJC-1295', tier:'human',
+  aka:'Modified GRF(1-29) · with or without DAC (Drug Affinity Complex)',
+  specs:[
+    ['Class','GHRH analog (GH-releasing hormone)'],
+    ['Target','GHRH receptor on the pituitary'],
+    ['Half-life','~minutes (no-DAC) → 5.8–8.1 days (with DAC)'],
+  ],
+  lead:'CJC-1295 is a synthetic, stabilized version of growth-hormone-releasing hormone (GHRH). It binds the GHRH receptor on the pituitary and prompts the body to make and release its own growth hormone, raising both GH and IGF-1.',
+  mechanism:'Native GHRH works but is destroyed within minutes by the enzyme DPP-4. CJC-1295 carries amino-acid substitutions that resist that breakdown. The "DAC" (Drug Affinity Complex) version goes further, binding covalently to blood albumin so it circulates for days. It activates the Gs/cAMP/PKA pathway in pituitary somatotroph cells, increasing the amplitude of natural GH pulses rather than overriding the system.',
+  findings:[
+    {t:'<b>The pivotal human trial (Teichman, 2006).</b> Two randomized, placebo-controlled, double-blind dose-ranging trials in healthy adults. A single injection of CJC-1295 with DAC raised mean GH 2- to 10-fold for 6+ days and IGF-1 1.5- to 3-fold for 9–11 days; estimated half-life 5.8–8.1 days, with cumulative effect across doses.', s:'J Clin Endocrinol Metab 2006;91(3):799–805 · PMID 16352683'},
+    {t:'<b>Pulsatility preserved.</b> A companion 2006 study confirmed that even under continuous stimulation, GH secretion remained pulsatile rather than flat-line elevated — biologically reassuring.', s:'J Clin Endocrinol Metab 2006;91(12):4792–7'},
+    {t:'<b>Animal proof-of-concept.</b> In GHRH-knockout mice (which cannot make their own GHRH), once-daily CJC-1295 normalized growth — isolating the drug\'s effect from background signaling.', s:'Am J Physiol Endocrinol Metab 2006;291(6):E1290–4 · PMID 16822960'},
+    {t:'<b>Tolerability in trials.</b> No serious adverse reactions in either Teichman trial; the most common events were transient injection-site pain, swelling, and induration. Doses of 30–60 µg/kg were best tolerated.', s:'Teichman 2006'},
+  ],
+  gaps:'Nearly all human data comes from short-term pharmacokinetic trials run by the original developer (ConjuChem) around 2005–2006. There are no long-term outcome studies — nothing on whether sustained GH/IGF-1 elevation produces durable benefits or harms over months to years. Commercial development ceased; a separate lipodystrophy program was halted after a participant death, which the investigators deemed unrelated to the drug.',
+  risk:{type:'',ct:'Open questions',txt:'Chronically elevated GH and IGF-1 carry theoretical concerns around glucose regulation and cancer risk that the brief trials could not address. The widely sold "CJC-1295 DAC" is not an approved medicine.'}
+},
+{
+  group:'gh', slug:'ipamorelin', name:'Ipamorelin', tier:'mixed',
+  aka:'Pentapeptide · Aib-His-D-2-Nal-D-Phe-Lys-NH₂',
+  specs:[
+    ['Class','GH secretagogue (ghrelin mimetic / GHRP)'],
+    ['Target','Ghrelin receptor (GHS-R1a)'],
+    ['Half-life','~2 hours; GH peak ~0.5–0.7 h'],
+  ],
+  lead:'Ipamorelin is a small synthetic peptide that mimics ghrelin, triggering GH release through a different receptor than CJC-1295. Its defining feature is selectivity: it releases GH without meaningfully raising cortisol or prolactin.',
+  mechanism:'It activates the GHS-R1a receptor, raising intracellular calcium via the phospholipase-C / PKC pathway. Because CJC-1295 (GHRH) and ipamorelin (ghrelin pathway) hit different receptors, they\'re often studied together for an additive GH stimulus — which is the rationale behind the common combination, though human data on the combination specifically is limited.',
+  findings:[
+    {t:'<b>The foundational characterization (Raun, 1998).</b> Established ipamorelin as the first GHRP-receptor agonist with GH-release selectivity comparable to GHRH. Critically, unlike older GHRPs (GHRP-2, GHRP-6), it did <b>not</b> raise ACTH or cortisol even at doses 200× the GH-effective dose.', s:'Eur J Endocrinol 1998;139(5):552–61 · PMID 9849822'},
+    {t:'<b>Human pharmacokinetics.</b> PK/PD studies in human volunteers documented GH peaks ~30–40 minutes after injection with effects lasting 2–3 hours, and a favorable short-term profile.', s:'Gobburu et al., 1999'},
+    {t:'<b>Preserves natural rhythm.</b> Stimulates GH in a dose-dependent, pulsatile pattern rather than flooding the system.', s:'Raun 1998'},
+  ],
+  gaps:'Human evidence is limited to a few pharmacokinetic studies and a discontinued Phase II trial; the bulk of data is from rodents. There are no long-term human efficacy or safety trials for the body-composition and recovery uses it\'s marketed for. It is not an approved drug.',
+  risk:{type:'note',ct:'Context',txt:'Ipamorelin\'s selectivity (not spiking cortisol/prolactin) is its genuine pharmacological distinction and well-documented. That selectivity is about side-effect profile, not proof of long-term benefit.'}
+},
+{
+  group:'gh', slug:'tesamorelin', name:'Tesamorelin', tier:'approved',
+  aka:'EGRIFTA · EGRIFTA SV · EGRIFTA WR · synthetic GRF analog',
+  specs:[
+    ['Class','GHRH analog (stabilized)'],
+    ['Status','FDA-approved (2010); new formulation 2025'],
+    ['Indication','HIV-associated lipodystrophy (visceral fat)'],
+  ],
+  lead:'Tesamorelin is the most rigorously evidenced GHRH analog in this index. It is FDA-approved — the only peptide in the GH group that is — specifically to reduce excess visceral abdominal fat in adults with HIV-associated lipodystrophy.',
+  mechanism:'Like CJC-1295, it\'s a stabilized GHRH analog that stimulates the pituitary to release endogenous growth hormone, raising IGF-1 and driving GH-mediated breakdown of visceral fat (lipolysis). Its approval rests on demonstrating that targeted GH stimulation can shrink the deep abdominal fat that accumulates with certain HIV therapies.',
+  findings:[
+    {t:'<b>Two pivotal Phase 3 trials (~816 patients).</b> In 26-week randomized, placebo-controlled trials, tesamorelin significantly reduced visceral adipose tissue while largely sparing subcutaneous fat; reductions were maintained to 52 weeks in extension phases.', s:'FDA approval basis; Falutz et al.'},
+    {t:'<b>2025 meta-analysis.</b> Pooling five RCTs, tesamorelin produced a significant visceral-fat reduction (≈ −27.7 cm²) and trunk-fat reduction, graded as an effective and relatively safe therapy for this population.', s:'ScienceDirect meta-analysis, 2026'},
+    {t:'<b>Effect requires continued use.</b> Discontinuing therapy led to re-accumulation of visceral fat — the benefit is maintenance-dependent, not a one-time reset.', s:'Spotlight review, PMID 22050344'},
+    {t:'<b>New formulation approved March 2025.</b> The FDA approved EGRIFTA WR (F8 formulation), a daily injection needing only weekly reconstitution and less than half the injection volume.', s:'Theratechnologies / FDA, 2025'},
+    {t:'<b>Researched beyond its label.</b> Tesamorelin has been studied for liver fat (NAFLD/MASLD) in HIV and for cognition, reflecting interest in GHRH effects on metabolism and the brain — these uses are investigational.', s:'multiple trials'},
+  ],
+  gaps:'Approval is narrow: HIV-associated lipodystrophy. Long-term effects on hard outcomes — cardiovascular events, diabetes, cancer — were not established in the approval trials; the FDA ultimately did not require the large post-approval safety studies, citing the small patient population. Common adverse events include arthralgia (joint pain) and injection-site reactions. Contraindicated in pregnancy, active malignancy, and disrupted pituitary axis.',
+  risk:{type:'note',ct:'Why this entry is different',txt:'Tesamorelin shows what the regulatory bar looks like: multiple large RCTs, a defined population, a measured benefit, and a known side-effect profile. It is the reference point against which the unapproved GH peptides should be read.'}
+},
+{
+  group:'gh', slug:'mk-677', name:'MK-677 (Ibutamoren)', tier:'caution',
+  aka:'Ibutamoren · MK-0677 · oral ghrelin mimetic',
+  specs:[
+    ['Class','GH secretagogue (oral, non-peptide)'],
+    ['Target','Ghrelin receptor (GHS-R1a)'],
+    ['Status','Not FDA-approved; failed development'],
+  ],
+  lead:'MK-677 is an orally active ghrelin-receptor agonist that reliably raises GH and IGF-1 toward youthful levels. It is unusual in this index for being oral and for having a relatively large, long human trial — whose results are a cautionary tale.',
+  mechanism:'It activates the same ghrelin receptor as ipamorelin but is a small orally bioavailable molecule (technically not a peptide). It produces a sustained increase in 24-hour GH and IGF-1.',
+  findings:[
+    {t:'<b>The key long-term trial (Nass, 2008).</b> A 12-month randomized, double-blind, placebo-controlled study in healthy older adults. MK-677 restored GH/IGF-1 toward young-adult levels and increased fat-free mass by ~1.1 kg — <b>but produced no gain in muscle strength or function</b>, and raised fasting glucose (~+5 mg/dL) while reducing insulin sensitivity.', s:'Ann Intern Med 2008 · Nass et al.'},
+    {t:'<b>Anti-catabolic signal.</b> Earlier work (Chapman 1996; Murphy 2001) showed MK-677 could reverse nitrogen loss and induce positive nitrogen balance during caloric restriction — relevant to muscle-wasting research.', s:'J Clin Endocrinol Metab 1996/1997'},
+    {t:'<b>Bone turnover.</b> Increased markers of bone formation and resorption in elderly adults; effects on actual bone-mineral density and fractures were not clearly beneficial.', s:'J Bone Miner Res; Murphy 2001'},
+    {t:'<b>Hip-fracture trial.</b> A Phase IIb trial in elderly hip-fracture patients showed some functional improvement but did not establish meaningful clinical benefit.', s:'Arch Gerontol Geriatr 2011;53(2):183–9'},
+  ],
+  gaps:'Despite reliably raising GH/IGF-1, MK-677 repeatedly failed to translate that into the functional outcomes that matter (strength, fracture recovery), and worsened glucose metabolism. Long-term safety is not established and it was never approved.',
+  risk:{type:'warn',ct:'Documented safety signals',txt:'A clinical trial was stopped early over an increased rate of congestive heart failure in elderly patients predisposed to cardiac issues. The FDA lists ibutamoren as posing significant safety risks (potential CHF). It is reported to raise fasting glucose, impair insulin sensitivity, and cause fluid retention and edema. It is prohibited in sport and for U.S. service members, and is not legal for human use in the United States.'}
+},
+{
+  group:'gh', slug:'igf-1-lr3', name:'IGF-1 LR3', tier:'pre',
+  aka:'Long R3 IGF-1 · Long Arg3 IGF-1',
+  specs:[
+    ['Class','Modified IGF-1 analog (83 aa)'],
+    ['Target','IGF-1 receptor (IGF-1R) directly'],
+    ['Half-life','~20–30 h (vs ~minutes for native IGF-1)'],
+  ],
+  lead:'IGF-1 LR3 is not a GH stimulator — it is a modified version of IGF-1 itself, engineered to last far longer in the body and act directly on tissue. Unlike the GHRH analogs, it bypasses the pituitary entirely.',
+  mechanism:'Two structural changes define it: an arginine-for-glutamate swap at position 3, and a 13-amino-acid N-terminal extension. Together these sharply reduce its binding to IGF-binding proteins (which normally sequester IGF-1), extending its half-life from minutes to ~20–30+ hours. It binds IGF-1R, a tyrosine-kinase receptor, activating the PI3K/Akt/mTOR pathway (protein synthesis, glucose uptake, cell survival) and the MAPK/ERK pathway (proliferation). In muscle it activates satellite cells and drives both hypertrophy and, in models, hyperplasia.',
+  findings:[
+    {t:'<b>Mechanism is well characterized in vitro.</b> Direct IGF-1R activation and downstream anabolic signaling are established in cell and animal muscle-biology research; IGF-1 signaling in skeletal muscle has been studied extensively in preclinical settings.', s:'IGF-1 muscle reviews (PMC)'},
+    {t:'<b>Used as a research reagent.</b> Long-R3-IGF-1 is a standard, commercially catalogued tool in cell-culture work because of its potency and resistance to binding proteins — its biochemistry is not in dispute.', s:'biochemical literature'},
+  ],
+  gaps:'There are essentially no controlled human trials of IGF-1 LR3 for the muscle-growth, recovery, or anti-aging uses it\'s marketed toward. The human evidence base is, candidly, absent — what exists is preclinical mechanism plus anecdote. Directly elevating a potent growth factor system, systemically and for a long duration, is precisely the scenario where the IGF-1/cancer-risk question is most acute.',
+  risk:{type:'warn',ct:'Why caution is warranted',txt:'IGF-1 is a master growth signal. Sustained, supraphysiologic IGF-1R activation is mechanistically linked to concerns about tumor promotion and disordered glucose handling (hypoglycemia is also a reported acute risk). It is prohibited in sport. Long-term human safety is unknown.'}
+},
+
+/* =================== GROUP 2 — HEALING =================== */
+{
+  group:'heal', slug:'bpc-157', name:'BPC-157', tier:'pre',
+  aka:'Body Protection Compound-157 · pentadecapeptide · PL 14736',
+  specs:[
+    ['Class','Synthetic 15-amino-acid peptide'],
+    ['Origin','Fragment of a protein in gastric juice'],
+    ['Receptor','No known single receptor'],
+  ],
+  lead:'BPC-157 is among the most discussed "healing" peptides — and among the clearest examples of striking animal data with almost no human evidence. It is a 15-amino-acid fragment derived from a protective protein found in human gastric juice.',
+  mechanism:'It does not bind one specific receptor. Instead it appears to work through a cascade: upregulating VEGF and activating VEGFR2 signaling and the Akt–eNOS (nitric oxide) axis to promote angiogenesis (new blood-vessel growth), modulating growth factors, and influencing fibroblast survival and migration. Notably, it is stable in gastric acid, allowing oral as well as injected routes — unusual for a peptide.',
+  findings:[
+    {t:'<b>Tendon healing (mechanism studies).</b> In cell and explant work, BPC-157 accelerated tendon-fibroblast outgrowth and dose-dependently increased their migration, and improved cell survival under oxidative (H₂O₂) stress — though it did <b>not</b> directly increase fibroblast proliferation, suggesting a subtler mechanism than "makes cells multiply."', s:'J Appl Physiol 2011 · Chang et al.'},
+    {t:'<b>Broad animal repair data.</b> Rodent studies report accelerated healing of transected Achilles tendon, ligament, muscle, bone, and gut, plus angiogenesis in muscle/tendon and effects on wound closure.', s:'J Orthop Res 2003/2006/2010; J Physiol Pharmacol 2009'},
+    {t:'<b>2025 orthopedic systematic review.</b> A review of BPC-157 in sports medicine concluded the preclinical signal is consistent but emphasized the absence of human trial evidence.', s:'J Hip Preserv Surg / SAGE, 2025'},
+  ],
+  gaps:'This is the central caveat: <b>no large, multicenter, double-blind randomized controlled trials in humans exist.</b> Without them, neither efficacy nor safety in people can be established.',
+  risk:{type:'warn',ct:'The single-lab problem',txt:'The large majority of BPC-157 research — over 150 papers — originates from one group (Sikirić\'s lab in Zagreb), whose lead investigator holds patents and has reported commercial interests. That does not make the work wrong, but independent replication by groups with no stake is limited, which is the most important missing validation step. BPC-157 is not approved for human use anywhere.'}
+},
+{
+  group:'heal', slug:'tb-500', name:'TB-500', tier:'pre',
+  aka:'Thymosin Beta-4 fragment · Tβ4 · actin-binding domain (LKKTETQ)',
+  specs:[
+    ['Class','Synthetic peptide (Tβ4-derived)'],
+    ['Mechanism','Actin regulation / cell migration'],
+    ['Note','Tβ4 itself reached human trials'],
+  ],
+  lead:'TB-500 is a synthetic fragment of Thymosin Beta-4 (Tβ4), one of the most abundant proteins in mammalian cells. It is studied for tissue repair through a distinctive route: regulating actin, the protein cells use to move.',
+  mechanism:'By sequestering actin monomers and promoting actin polymerization, TB-500/Tβ4 helps repair cells physically migrate into damaged tissue. It also reduces inflammatory cytokines, promotes angiogenesis, mobilizes stem/progenitor cells, decreases programmed cell death, and reduces myofibroblast formation (meaning potentially less scarring). This actin-migration mechanism is mechanistically complementary to BPC-157\'s angiogenesis focus — the rationale behind the popular pairing.',
+  findings:[
+    {t:'<b>Wound healing — the strongest data.</b> In rat full-thickness wound models, Tβ4 increased re-epithelialization by ~42% at 4 days and ~61% at 7 days versus saline, with more collagen and angiogenesis. Wound healing is the one application with any human clinical-trial data (early phase).', s:'J Invest Dermatol 1999 · Malinda/Goldstein'},
+    {t:'<b>Cardiac repair (landmark).</b> In a mouse heart-attack model, Tβ4 activated cardiac progenitor cells and promoted cardiomyocyte survival and angiogenesis.', s:'Nature 2004 · Bock-Marquette et al.'},
+    {t:'<b>Connective-tissue quality.</b> In a rat MCL-injury model, Tβ4 produced more organized, mature collagen versus disorganized controls.', s:'Kim & Bhatt, 2013'},
+    {t:'<b>Neurological models.</b> In rodent traumatic-brain-injury models, Tβ4 was associated with reduced damage markers.', s:'J Neurosci Res 2011 · Xiong et al.'},
+  ],
+  gaps:'The musculoskeletal uses driving TB-500\'s popularity (tendon, ligament, muscle recovery) rest on preclinical data; there are no large human trials for them. Much of the strong evidence is for full-length Tβ4, not the TB-500 fragment specifically. It has been used in veterinary medicine but is not an approved human drug.',
+  risk:{type:'',ct:'Caution',txt:'Because TB-500 promotes angiogenesis and cell proliferation, an active malignancy or recent cancer history is treated as a relative contraindication in the literature. Long-term human safety is unstudied. Prohibited in sport.'}
+},
+{
+  group:'heal', slug:'ghk-cu', name:'GHK-Cu', tier:'human',
+  aka:'Copper peptide · glycyl-L-histidyl-L-lysine : Cu²⁺',
+  specs:[
+    ['Class','Tripeptide-copper complex (Gly-His-Lys)'],
+    ['Origin','Naturally present in human plasma'],
+    ['Best evidence','Topical skin / cosmetic'],
+  ],
+  lead:'GHK-Cu is a naturally occurring tripeptide bound to copper, first isolated from human plasma by Loren Pickart in 1973. Its plasma level declines with age (≈200 ng/mL at 20 → ≈80 ng/mL at 60). It has the deepest research history in this group and genuine human cosmetic data.',
+  mechanism:'The tiny Gly-His-Lys peptide has high affinity for copper(II). The complex stimulates fibroblasts to produce collagen, elastin, and proteoglycans (decorin, dermatan/chondroitin sulfate), modulates matrix metalloproteinases for balanced remodeling, supports angiogenesis and nerve outgrowth, and has antioxidant and anti-inflammatory actions. Broad-Institute gene analysis found it shifts expression of a large fraction of human genes (~31%) toward a younger profile — a much-cited but in-vitro finding.',
+  findings:[
+    {t:'<b>Collagen stimulation (classic).</b> At very low (nanomolar) concentrations GHK-Cu selectively stimulated collagen synthesis in cultured fibroblasts.', s:'FEBS Lett 1993 · Maquart et al.'},
+    {t:'<b>Human topical trials.</b> Placebo-controlled studies of topical GHK-Cu reported improvements in aging skin — firmness, appearance, and reduced photodamage.', s:'Leyden et al.; cosmetic dermatology literature'},
+    {t:'<b>Wound healing.</b> Accelerated wound closure and improved graft "take" in early Pickart work; later clinical work suggested benefit in diabetic skin ulcers.', s:'J Invest Dermatol; Mulder et al.'},
+    {t:'<b>Antioxidant / gene effects.</b> Demonstrated to modulate antioxidant gene expression and detoxify lipid-peroxidation products in vitro and in animals.', s:'Cosmetics 2015;2(3):236'},
+  ],
+  gaps:'The robust human evidence is for <b>topical cosmetic</b> use on skin. The systemic, injected uses (general healing, "anti-aging" body-wide) and the dramatic gene-expression claims are largely extrapolated from in-vitro and animal work. Internal injectable GHK-Cu is not an approved drug.',
+  risk:{type:'note',ct:'Context',txt:'Topical copper peptides are widely used in cosmetics with a long safety record. Caution applies to copper dosing with systemic/injected use, since copper balance matters physiologically — a different risk profile than a skin cream.'}
+},
+{
+  group:'heal', slug:'kpv', name:'KPV', tier:'pre',
+  aka:'Lys-Pro-Val · α-MSH(11–13) · C-terminal tripeptide of α-MSH',
+  specs:[
+    ['Class','Anti-inflammatory tripeptide'],
+    ['Parent','Alpha-melanocyte-stimulating hormone'],
+    ['Best data','Animal models of colitis'],
+  ],
+  lead:'KPV is the three-amino-acid tail of alpha-MSH, isolated because it keeps much of the parent hormone\'s anti-inflammatory power without causing skin darkening. It\'s studied mainly for gut and skin inflammation.',
+  mechanism:'Its key action is inhibiting NF-κB — the master switch for inflammatory genes. By blocking NF-κB from entering the cell nucleus, KPV reduces production of pro-inflammatory cytokines (TNF-α, IL-6, IL-1β). A 2007 study showed it is carried into cells by the PepT1 transporter on intestinal and immune cells, and that — importantly — its anti-inflammatory effect is <b>not</b> melanocortin-receptor-mediated, which is why it doesn\'t cause pigmentation.',
+  findings:[
+    {t:'<b>Colitis — the strongest signal (Dalmasso, 2007).</b> Orally delivered KPV reduced the severity of two standard mouse colitis models (DSS and TNBS), with lower pro-inflammatory cytokine expression; nanomolar concentrations inhibited NF-κB and MAP-kinase signaling.', s:'Gastroenterology 2007 · PepT1-mediated KPV uptake'},
+    {t:'<b>IBD models, second confirmation.</b> A 2008 study found KPV anti-inflammatory in two further IBD models (DSS colitis and CD45RBhi transfer colitis).', s:'Inflamm Bowel Dis 2008;14(3):324–31'},
+    {t:'<b>Skin.</b> KPV suppressed NF-κB in human keratinocytes comparably to full α-MSH without darkening, with dual anti-inflammatory and antimicrobial activity at very low concentrations.', s:'dermatology literature'},
+    {t:'<b>2024 targeted delivery.</b> A KPV prodrug/nanoparticle achieved markedly higher accumulation at inflamed gut sites at far lower doses in colitis models — addressing KPV\'s main weakness (getting intact peptide to target).', s:'Science Advances, 2024'},
+  ],
+  gaps:'The evidence base is <b>entirely preclinical</b> — roughly two decades of work across six organ systems with <b>zero human trials.</b> The mechanism is elegant; the translational track record is, as one review put it bluntly, poor. Whether intact KPV can reach the right human tissue at a useful concentration remains the open question.',
+  risk:{type:'',ct:'Status',txt:'No documented serious adverse signal — but also no human safety data at all. Sold "for research use only"; not approved for human consumption.'}
+},
+
+/* =================== GROUP 3 — LONGEVITY =================== */
+{
+  group:'long', slug:'epitalon', name:'Epitalon', tier:'mixed',
+  aka:'Epithalon · Epithalone · AEDG · Ala-Glu-Asp-Gly',
+  specs:[
+    ['Class','Synthetic tetrapeptide'],
+    ['Origin','Derived from pineal extract (epithalamin)'],
+    ['Proposed action','Telomerase activation; melatonin'],
+  ],
+  lead:'Epitalon is a four-amino-acid peptide developed by Russian gerontologist Vladimir Khavinson, derived from a pineal-gland extract. Its central, ambitious claim: that it switches on telomerase and lengthens telomeres — and its evidence is the textbook case of a fascinating mechanism tethered to an unreplicated research base.',
+  mechanism:'It is proposed to induce expression of hTERT (the catalytic subunit of telomerase), allowing aging cells to partially rebuild the protective telomere caps that shorten with each division. Separately, as a pineal-derived peptide, it\'s proposed to restore age-declining melatonin and circadian rhythm. Additional proposed actions include antioxidant effects and gene-expression modulation supporting genomic stability.',
+  findings:[
+    {t:'<b>Telomerase in human cells.</b> Khavinson\'s group reported that epitalon activated telomerase and lengthened telomeres in cultured human fibroblasts — the mechanistic cornerstone.', s:'Bull Exp Biol Med, ~2003'},
+    {t:'<b>Animal lifespan & tumor signals.</b> The parent extract epithalamin and epitalon were reported to extend mean lifespan and reduce tumor incidence in flies, mice, and rats — though effects varied by strain and model.', s:'Khavinson group, 1998–2011'},
+    {t:'<b>Human/aging cohort reports.</b> Long-term pineal-peptide treatment in older adults was associated with restored melatonin rhythm, and some reports described lower mortality and decelerated cardiovascular aging over multi-year follow-up.', s:'Khavinson, institutional studies'},
+  ],
+  gaps:'The decisive limitation: <b>the evidence is concentrated in Khavinson\'s St. Petersburg institute and has not been replicated in large independent Western trials.</b> Existing studies are often small with methodological limitations. Sleep effects have not been tested in controlled trials; optimal dosing and long-term human safety are not established. A mechanism in cells (telomerase activation) does not guarantee lifespan extension in a whole organism — and the animal data themselves are mixed.',
+  risk:{type:'warn',ct:'The telomerase paradox',txt:'Telomerase is suppressed in most adult cells partly as a brake on uncontrolled division — and most cancers reactivate it. This does not show epitalon causes cancer, but it is exactly why telomerase-targeting deserves more caution than the wellness market typically shows. It is not FDA-approved and is flagged as raising significant safety concerns for compounding.'}
+},
+{
+  group:'long', slug:'mots-c', name:'MOTS-c', tier:'mixed',
+  aka:'Mitochondrial ORF of the 12S rRNA type-c · 16-aa mitochondrial peptide',
+  specs:[
+    ['Class','Mitochondrial-derived peptide (MDP)'],
+    ['Encoded by','Mitochondrial DNA (12S rRNA gene)'],
+    ['Nickname','"Exercise mimetic"'],
+  ],
+  lead:'MOTS-c is one of the first peptides found to be encoded by mitochondrial DNA rather than the cell nucleus — evidence that mitochondria actively signal to the rest of the body. It\'s studied as a regulator of metabolism and is nicknamed an "exercise mimetic."',
+  mechanism:'It activates the AMPK pathway — the cell\'s energy sensor — partly by inhibiting the folate cycle and raising AICAR. This enhances glucose uptake into muscle, increases fatty-acid oxidation, and improves insulin sensitivity, broadly resembling some of the metabolic effects of exercise. Under stress, MOTS-c can translocate to the nucleus and influence gene expression, which is unusual for a small peptide.',
+  findings:[
+    {t:'<b>The defining study (Lee, 2015).</b> MOTS-c prevented diet-induced obesity and insulin resistance in mice via AMPK activation and folate-methionine-cycle modulation, and improved insulin sensitivity in aged mice by raising muscle glucose uptake.', s:'Cell Metab 2015 · PMID 25738959'},
+    {t:'<b>Exercise connection in humans.</b> Circulating MOTS-c rises with exercise in humans, suggesting it may naturally mediate some exercise benefits.', s:'human exercise studies'},
+    {t:'<b>Mechanistic breadth.</b> Improved plasma metabolic markers and beta-oxidation in obese mice; reported effects on bone (suppressing ovariectomy-induced osteoporosis via AMPK) in animal models.', s:'Physiol Rep 2019; bone studies 2016–18'},
+    {t:'<b>Performance in young and aged animals.</b> Enhanced exercise capacity across ages and showed additive effects when combined with actual training.', s:'preclinical'},
+  ],
+  gaps:'Human evidence is early and context-dependent: MOTS-c levels correlate with insulin resistance in <b>lean</b> but not obese individuals, and circulating levels don\'t map cleanly onto "better metabolism" in all studies (with sex differences observed). There are no large trials of MOTS-c <b>administration</b> as a therapy in humans. It is not FDA-approved and is described by anti-doping and medical sources as experimental.',
+  risk:{type:'',ct:'Status',txt:'No major human safety signal documented, but no human therapeutic trials either. Prohibited in sport. Long-term effects unknown.'}
+},
+{
+  group:'long', slug:'ss-31', name:'SS-31 / Elamipretide', tier:'approved',
+  aka:'Elamipretide · MTP-131 · Bendavia · D-Arg-2′6′-Dmt-Lys-Phe-NH₂',
+  specs:[
+    ['Class','Cell-penetrating tetrapeptide'],
+    ['Target','Cardiolipin (inner mitochondrial membrane)'],
+    ['Status','FDA accelerated approval, Sept 2025'],
+  ],
+  lead:'SS-31 — as the drug elamipretide — is the one compound in this index that crossed the regulatory finish line, receiving FDA accelerated approval in September 2025 for Barth syndrome, a rare genetic mitochondrial disorder. Its story also illustrates how hard efficacy is to prove.',
+  mechanism:'It is a small cell-penetrating peptide that targets the inner mitochondrial membrane and binds cardiolipin — the phospholipid that organizes the energy-producing respiratory chain. By stabilizing cardiolipin and the cristae structure, it supports electron-transport efficiency, boosts ATP output, and reduces reactive-oxygen-species production. Because cardiolipin damage underlies mitochondrial decline in many conditions, it\'s been explored well beyond Barth syndrome.',
+  findings:[
+    {t:'<b>FDA accelerated approval (Sept 19, 2025).</b> The first therapy directly targeting the mitochondrial cause of Barth syndrome — caused by TAFAZZIN mutations that disrupt cardiolipin.', s:'PMID 41260682; FDA, 2025'},
+    {t:'<b>A nuanced efficacy picture.</b> In the randomized, double-blind, placebo-controlled crossover trial, elamipretide showed <b>no significant improvement</b> in the 6-minute walk test or fatigue scores — but sustained benefits emerged during a 168-week open-label extension, including improved cardiac measures.', s:'Genet Med 2021;23:471–8; PMID 41260682'},
+    {t:'<b>Strong preclinical mitochondrial data.</b> In Barth-model mice it improved cardiac mitochondrial morphology and mitophagy; in cardiac ischemia-reperfusion models it re-energized mitochondria and mitigated cristae fragmentation.', s:'Sci Rep 2024; J Am Soc Nephrol 2013'},
+    {t:'<b>Broader development.</b> Studied in heart failure, mitochondrial myopathy, and age-related macular degeneration, with some heart-failure trials reporting modest peak-VO₂ improvement; these indications are not approved.', s:'Stealth BioTherapeutics trials'},
+  ],
+  gaps:'Approval is narrow (Barth syndrome) and "accelerated," meaning confirmatory benefit is still being established — underscored by the primary trial endpoints not being met before the open-label extension. Outside Barth syndrome, the broader anti-aging and heart-failure uses are investigational. Reported side effects are generally mild (injection-site reactions, headache).',
+  risk:{type:'note',ct:'What this entry teaches',txt:'Even an approved mitochondrial peptide had a messy efficacy signal — failing its primary endpoints before longer-term data supported it. That is a useful calibration for how cautiously to read the "mitochondrial rejuvenation" claims made for unapproved compounds.'}
+},
+
+/* =================== GROUP 4 — COGNITIVE =================== */
+{
+  group:'cog', slug:'semax', name:'Semax', tier:'mixed',
+  aka:'ACTH(4–7) analog + Pro-Gly-Pro · heptapeptide',
+  specs:[
+    ['Class','Neuropeptide (ACTH fragment analog)'],
+    ['Route','Intranasal (standard)'],
+    ['Status','Approved in Russia; not in US/EU'],
+  ],
+  lead:'Semax is a synthetic analog of a fragment of ACTH, developed at Russia\'s Institute of Molecular Genetics. It is a registered pharmaceutical in Russia for stroke and cognitive indications — but virtually unknown to Western regulators, the defining feature of this group.',
+  mechanism:'Its best-documented action is upregulating BDNF (brain-derived neurotrophic factor) and NGF via the CREB pathway, supporting neuron survival and plasticity. It also sensitizes dopaminergic signaling. A stabilizing Pro-Gly-Pro tail protects it from rapid breakdown, and intranasal delivery exploits the olfactory route\'s relatively direct access to the brain.',
+  findings:[
+    {t:'<b>BDNF upregulation (well-replicated in animals).</b> A single intranasal dose tripled hippocampal BDNF mRNA within an hour and increased TrkB phosphorylation, persisting ≥24 hours — the mechanistic backbone of its cognitive claims.', s:'Neurosci Lett 2006 · Dolotov et al.'},
+    {t:'<b>Russian clinical use.</b> Clinically registered and used in Russia for ischemic stroke recovery and cognitive disorders, with a decades-long in-country usage record.', s:'Russian clinical literature'},
+    {t:'<b>Neuroprotection.</b> Among the studied nootropic peptides, Semax shows some of the strongest neuroprotective signals in preclinical models.', s:'preclinical reviews'},
+  ],
+  gaps:'The evidence is real but <b>geographically siloed</b>: Russian clinical data has not been validated in large Western randomized trials, and formal long-term Western safety studies don\'t exist. Much of the mechanistic data is animal. In the US, UK, EU, Canada, and Australia it is not approved for human or veterinary use and is sold only as a research compound.',
+  risk:{type:'note',ct:'East/West gap',txt:'"Approved in Russia" is meaningful evidence but not equivalent to FDA/EMA review. The decades of in-country use without major reported adverse effects is the best available long-term signal — but it is observational, not trial-grade.'}
+},
+{
+  group:'cog', slug:'selank', name:'Selank', tier:'mixed',
+  aka:'Tuftsin analog + Pro-Gly-Pro · heptapeptide',
+  specs:[
+    ['Class','Anxiolytic neuropeptide (tuftsin-derived)'],
+    ['Route','Intranasal (standard)'],
+    ['Status','Approved in Russia; not in US/EU'],
+  ],
+  lead:'Selank is Semax\'s sibling — same institute, same stabilizing Pro-Gly-Pro tail, same intranasal route — but built from the immune peptide tuftsin and aimed at anxiety rather than cognition. It\'s described as Russia\'s peptide answer to benzodiazepines.',
+  mechanism:'It produces anxiolytic effects by modulating the GABAergic and serotonergic systems and stabilizing enkephalins — but, unlike benzodiazepines, without strong sedation or the same dependence profile. It also modulates BDNF (more hippocampally focused than Semax) and IL-6, and retains tuftsin\'s immunomodulatory character. Reducing anxiety can secondarily improve stress-impaired cognition.',
+  findings:[
+    {t:'<b>Versus a benzodiazepine (clinical).</b> A trial in 62 patients with generalized anxiety disorder compared Selank to medazepam, with Selank showing anxiolytic effect — and the advantage of not producing the sedation/cognitive blunting associated with benzodiazepines.', s:'Russian GAD trial'},
+    {t:'<b>GABAergic gene effects.</b> A transcriptomic study found Selank altered expression of 45 of 84 genes involved in GABAergic neurotransmission in rat frontal cortex within an hour.', s:'transcriptomic study'},
+    {t:'<b>Immune modulation.</b> Consistent with its tuftsin heritage, Selank shows documented immunomodulatory properties — a feature Semax lacks.', s:'Russian pharmacology literature'},
+  ],
+  gaps:'Same core limitation as Semax: clinical data is Russian and not replicated in large Western trials; long-term Western safety studies are absent; much supporting data is animal. Not approved in the US/UK/EU/Canada/Australia; sold as a research compound only.',
+  risk:{type:'note',ct:'Context',txt:'The "non-sedating, non-dependence-forming anxiolytic" profile is its claimed distinction from benzodiazepines and is supported by Russian data, but has not been confirmed by Western regulatory-grade trials.'}
+},
+
+/* =================== GROUP 5 — SLEEP =================== */
+{
+  group:'sleep', slug:'dsip', name:'DSIP', tier:'mixed',
+  aka:'Delta Sleep-Inducing Peptide · nonapeptide (9 aa)',
+  specs:[
+    ['Class','Endogenous neuropeptide'],
+    ['Discovered','1974/77, from rabbit cerebral blood'],
+    ['Defining trait','Inconsistent results over 50 years'],
+  ],
+  lead:'DSIP is a nine-amino-acid peptide isolated from the blood of sleeping rabbits in the 1970s, named for its early association with delta-wave (deep) sleep. Half a century of study has produced a genuinely mixed, often contradictory picture — which is itself the honest headline.',
+  mechanism:'It is found in the hypothalamus, limbic system, and pituitary. It interacts with NMDA and GABA systems — enhancing GABA-activated currents while blocking NMDA responses in some regions — and its levels show a circadian rhythm tied to body temperature and sleep stages. It appears to act as a sleep <b>modulator</b> or "sleep-promoting substance" rather than a sedative, with stronger effects when sleep is disturbed than in healthy sleepers. Some research links it to growth-hormone-releasing-hormone secretion and slow-wave sleep.',
+  findings:[
+    {t:'<b>Positive in disturbed sleep.</b> In 6 middle-aged chronic insomniacs, IV synthetic DSIP produced longer sleep duration, higher quality, fewer interruptions, and slightly more REM — without daytime sedation. Notably, it acts with delay: a daytime dose improved the <b>following</b> nights\' sleep, not immediate sedation.', s:'Brain Res Bull 1981 · PMID 7028502'},
+    {t:'<b>Minimal in healthy sleepers.</b> Reviews note DSIP has minimal effect in people who aren\'t sleep-disturbed, consistent with a "modulating" rather than "sedating" role.', s:'Eur J Anaesthesiol 2001 review'},
+    {t:'<b>Conflicting insomnia results.</b> A ScienceDirect overview is blunt: only one study examined DSIP\'s effect on sleep EEG in normal men (finding only minor effects), and insomnia-treatment studies produced conflicting results.', s:'ScienceDirect topic overview'},
+    {t:'<b>Non-sleep signals.</b> Preclinical work suggests neuroprotective, stress-regulatory, anticonvulsant, and motor-recovery effects (e.g. rodent stroke models) — broadening interest beyond sleep.', s:'MDPI 2021; gerontology studies'},
+  ],
+  gaps:'Despite 50 years of study, DSIP\'s role even in its namesake function — sleep — remains debated, with results varying widely between labs and methodologies hard to compare. Modern controlled human trials are lacking, and it is not an approved sleep medication.',
+  risk:{type:'',ct:'Status',txt:'The 1981 insomniac study reported no notable side effects, but the human safety database is thin and dated. Sold as a research compound; not approved for human use.'}
+},
+
+/* =================== GROUP 6 — COSMETIC =================== */
+{
+  group:'cos', slug:'melanotan-ii', name:'Melanotan II', tier:'caution',
+  aka:'MT-II · synthetic α-MSH analog · non-selective melanocortin agonist',
+  specs:[
+    ['Class','Melanocortin receptor agonist'],
+    ['Marketed for','Tanning (cosmetic)'],
+    ['Status','Not approved anywhere; warnings issued'],
+  ],
+  lead:'Melanotan II is the clearest cautionary case in this index. Developed in the 1980s as a potential sunless-tanning agent, its development was halted over safety concerns. It has never been approved by any regulator, yet circulates widely through unregulated vendors — and multiple health agencies have issued explicit warnings.',
+  mechanism:'It is a potent, <b>non-selective</b> melanocortin-receptor agonist. By activating MC1R it stimulates melanocytes to produce melanin (the tan). But because it isn\'t selective, it activates other melanocortin receptors throughout the body — driving sexual arousal (via central pathways), appetite suppression, and sympathetic effects. This lack of selectivity is the direct source of its broad side-effect profile.',
+  findings:[
+    {t:'<b>It does darken skin.</b> Activation of MC1R increases melanin, and some users do tan. But increased pigmentation does <b>not</b> protect against UV damage the way sunscreen does — a point regulators stress.', s:'TGA; dermatology sources'},
+    {t:'<b>Regulatory warnings (multiple countries).</b> The US FDA has not approved it and warns against tanning injections; Australia\'s TGA and the UK\'s authorities have issued safety alerts. It is illegal to sell for human use in the US, UK, Australia, and most countries.', s:'FDA; TGA, 2025; MHRA'},
+    {t:'<b>The melanoma question, stated carefully.</b> A 2013 review found no conclusive evidence it causes melanoma, and a 2021 review attributed elevated melanoma risk in users largely to their greater UV/sun-seeking behavior. However, case reports document atypical moles and melanoma appearing after use, and it can <b>mask</b> early skin-cancer signs by darkening moles — delaying detection. The causal picture is genuinely unsettled; the concern is not.', s:'reviews 2013 & 2021; JAMA Dermatol 2014 case report'},
+  ],
+  gaps:'Because it never completed proper clinical trials, long-term effects are simply unknown. There is limited high-quality safety research; what exists is small studies, case reports, and user reports.',
+  risk:{type:'warn',ct:'Documented adverse effects',txt:'Reported and documented harms include: facial flushing, nausea (severe in ~13% at typical doses in early studies), vomiting and appetite loss; darkening and proliferation of moles and new freckles; spontaneous erections/priapism in men; and — most seriously — rhabdomyolysis (muscle breakdown that can damage heart and kidneys), kidney dysfunction including renal infarction, and reports of brain swelling. Products are also frequently mislabeled, impure, or wrong-strength. This is the one entry where the dominant message of the literature is risk, not promise.'}
+},
+
+];
+/* ============================================================
+   PROS / POSSIBLE CONS — keyed by slug
+   "pros" = potential benefits supported by evidence (with the
+   strength of that evidence made honest).
+   "cons" = possible drawbacks, risks, and unknowns.
+   Deliberately even-handed: neither list is padded or softened.
+   ============================================================ */
+
+const PROSCONS = {
+
+/* ---------- GROUP 1 — GH & IGF ---------- */
+'cjc-1295':{
+  pros:[
+    'Reliably raises GH and IGF-1 in humans — this is well demonstrated, not just theorized.',
+    'The DAC version is long-acting (multi-day half-life), meaning far less frequent dosing than native GHRH.',
+    'Preserves the body\'s natural pulsatile GH rhythm rather than flat-lining levels.',
+    'Worked through the body\'s own pituitary, so output is somewhat self-regulating versus injecting GH directly.',
+    'Short-term human trials reported it was generally well tolerated.',
+  ],
+  cons:[
+    'No long-term human outcome studies exist — durable benefit and safety over months/years are unknown.',
+    'Chronically elevated GH/IGF-1 raises unresolved concerns about glucose handling and cancer risk.',
+    'Commercial development stopped; the widely sold "CJC-1295 DAC" is not an approved medicine of verified purity.',
+    'Common short-term effects include injection-site pain, swelling, and water retention/tingling.',
+    'Prohibited in sport; positive doping tests are a real consequence.',
+  ],
+},
+'ipamorelin':{
+  pros:[
+    'Selective for GH release — does not meaningfully raise cortisol or prolactin, unlike older GHRPs.',
+    'Stimulates GH in a natural, pulsatile, dose-dependent way.',
+    'Has documented human pharmacokinetic data establishing a clean short-term profile.',
+    'Mechanistically complements GHRH analogs (different receptor), the rationale for combination study.',
+    'Mild appetite effect compared with older ghrelin-mimetic peptides.',
+  ],
+  cons:[
+    'Human evidence is thin — a few PK studies and a discontinued Phase II trial; most data is from rodents.',
+    'No long-term human efficacy or safety trials for the recovery/body-composition uses it\'s sold for.',
+    'Not an approved drug; gray-market purity and dosing are unverified.',
+    'Shares the GH/IGF-1 family\'s theoretical long-term concerns (glucose, growth signaling).',
+    'Prohibited in sport.',
+  ],
+},
+'tesamorelin':{
+  pros:[
+    'FDA-approved — the benefit/risk balance was reviewed by a regulator for a defined condition.',
+    'Proven in large RCTs (~816 patients) to reduce visceral abdominal fat in HIV-associated lipodystrophy.',
+    'Newer 2025 formulation (EGRIFTA WR) simplifies dosing (weekly reconstitution, smaller injection volume).',
+    'Side-effect profile is actually characterized — you know what to watch for.',
+    'Being studied for liver fat (MASLD) and cognition, reflecting broader GHRH interest.',
+  ],
+  cons:[
+    'Approval is narrow: HIV-associated lipodystrophy. Other uses are investigational, not validated.',
+    'Benefit is maintenance-dependent — stopping leads to re-accumulation of visceral fat.',
+    'Long-term effects on cardiovascular events, diabetes, and cancer were not established in approval trials.',
+    'Common adverse events include joint pain (arthralgia) and injection-site reactions.',
+    'Contraindicated in pregnancy, active malignancy, and disrupted pituitary function; raises IGF-1.',
+  ],
+},
+'mk-677':{
+  pros:[
+    'Orally active — no injection required, unusual in this category.',
+    'Reliably restores GH/IGF-1 toward youthful levels, confirmed in a 12-month human trial.',
+    'Increased fat-free mass (~1.1 kg) and showed anti-catabolic (nitrogen-sparing) effects.',
+    'Raised markers of bone formation in older adults.',
+    'Relatively large, long human dataset compared with most compounds here.',
+  ],
+  cons:[
+    'Despite raising GH/IGF-1, it produced NO gain in strength or physical function in the key trial.',
+    'A trial was halted early over increased congestive heart failure in predisposed elderly patients.',
+    'FDA lists it as posing significant safety risks (potential CHF); not legal for human use in the US.',
+    'Worsens glucose control — raises fasting glucose and reduces insulin sensitivity.',
+    'Causes fluid retention, edema, and increased appetite; prohibited in sport and for US service members.',
+  ],
+},
+'igf-1-lr3':{
+  pros:[
+    'Acts directly on tissue via the IGF-1 receptor, bypassing the pituitary entirely.',
+    'Long half-life (~20–30+ h) versus minutes for native IGF-1, from reduced binding-protein capture.',
+    'Potent, well-characterized anabolic signaling (PI3K/Akt/mTOR) in cell and animal muscle models.',
+    'Activates satellite cells; drives hypertrophy and, in models, muscle-fiber hyperplasia.',
+    'A standard, reliable research reagent — its biochemistry is not in dispute.',
+  ],
+  cons:[
+    'Essentially NO controlled human trials for the muscle/recovery/anti-aging uses it\'s marketed for.',
+    'Directly elevating a potent growth factor is the scenario where IGF-1/cancer concerns are most acute.',
+    'Acute hypoglycemia (dangerous low blood sugar) is a reported risk due to insulin-like action.',
+    'Systemic, indiscriminate growth signaling could affect non-target tissues and organs.',
+    'Not approved for human use; prohibited in sport; long-term safety entirely unknown.',
+  ],
+},
+
+/* ---------- GROUP 2 — HEALING ---------- */
+'bpc-157':{
+  pros:[
+    'Consistent, striking tissue-repair results across many animal models (tendon, ligament, gut, bone).',
+    'Promotes angiogenesis (new blood vessels) and cell migration/survival under stress in lab studies.',
+    'Stable in stomach acid — uniquely allows oral as well as injected routes.',
+    'Mechanism appears multi-pathway (VEGFR2, nitric-oxide axis) rather than crude proliferation.',
+    'No major adverse signal reported in the existing animal literature.',
+  ],
+  cons:[
+    'NO large, double-blind human RCTs exist — neither efficacy nor safety in people is established.',
+    'Over 150 papers come largely from one lab whose lead holds patents; independent replication is limited.',
+    'Not approved for human use anywhere; gray-market purity is unverified.',
+    'Animal results frequently fail to translate to humans — this is the norm in drug development.',
+    'Prohibited in sport; long-term human safety completely unstudied.',
+  ],
+},
+'tb-500':{
+  pros:[
+    'Wound-healing data is the strongest in the group — ~42–61% faster re-epithelialization in rat models.',
+    'Distinct mechanism (actin-driven cell migration) complements other repair peptides.',
+    'Landmark Nature study showed cardiac-repair potential for the parent protein (Tβ4).',
+    'Promotes more organized, mature collagen (potentially less scarring) in animal injury models.',
+    'Reduces inflammation and mobilizes stem/progenitor cells in preclinical work.',
+  ],
+  cons:[
+    'Musculoskeletal uses driving its popularity rest on preclinical data — no large human trials.',
+    'Much of the strongest evidence is for full-length Tβ4, not the TB-500 fragment specifically.',
+    'Promotes angiogenesis/proliferation — active or recent cancer is a relative contraindication.',
+    'Not an approved human drug; used historically in veterinary medicine; purity unverified.',
+    'Prohibited in sport; long-term human safety unstudied.',
+  ],
+},
+'ghk-cu':{
+  pros:[
+    'Naturally occurring in the body, with the deepest research history in this group (since 1973).',
+    'Genuine human evidence for topical cosmetic use — collagen stimulation and aging-skin improvement.',
+    'Supports wound healing and balanced tissue remodeling (modulates MMPs) in studies.',
+    'Antioxidant and anti-inflammatory actions demonstrated in vitro and in animals.',
+    'Long safety record as a topical cosmetic ingredient.',
+  ],
+  cons:[
+    'The robust human data is for TOPICAL skin use — systemic/injected uses are extrapolated.',
+    'Dramatic "resets 30% of genes" claims come from in-vitro analysis, not human outcomes.',
+    'Injected/systemic copper dosing carries different risks than a skin cream (copper balance matters).',
+    'Internal injectable GHK-Cu is not an approved drug; purity unverified.',
+    'Anti-aging body-wide benefits remain largely unproven in humans.',
+  ],
+},
+'kpv':{
+  pros:[
+    'Elegant, well-understood mechanism — inhibits NF-κB, the master inflammatory switch.',
+    'Strongest preclinical signal is in gut inflammation (reduced colitis severity in two mouse models).',
+    'Retains anti-inflammatory power of α-MSH WITHOUT causing skin darkening.',
+    'Dual anti-inflammatory and antimicrobial activity in skin at very low concentrations.',
+    '2024 targeted-delivery work improved its main weakness (getting intact peptide to target).',
+  ],
+  cons:[
+    'Evidence is ENTIRELY preclinical — ~two decades of work with zero human trials.',
+    'Poor translational track record; getting intact KPV to human tissue at useful dose is unsolved.',
+    'No human safety data of any kind.',
+    'Sold "for research use only"; not approved for human consumption; purity unverified.',
+    'Benefit in actual human IBD or skin disease remains completely unknown.',
+  ],
+},
+
+/* ---------- GROUP 3 — LONGEVITY ---------- */
+'epitalon':{
+  pros:[
+    'Reported to activate telomerase and lengthen telomeres in human cell cultures.',
+    'Animal studies report extended mean lifespan and reduced tumor incidence (strain-dependent).',
+    'Pineal-derived; reported to restore age-declining melatonin and circadian rhythm.',
+    'Multi-decade research program with some long-term human cohort observations.',
+    'Tiny four-amino-acid peptide with a clear mechanistic hypothesis.',
+  ],
+  cons:[
+    'Evidence is concentrated in one Russian institute and NOT replicated in large independent Western trials.',
+    'Telomerase activation cuts both ways — most cancers reactivate telomerase, raising a real caution.',
+    'Existing studies are often small with methodological limitations; sleep effects untested in RCTs.',
+    'A cell-level mechanism does not guarantee whole-organism lifespan extension; animal data are mixed.',
+    'Not FDA-approved; flagged as raising significant safety concerns for compounding; dosing unestablished.',
+  ],
+},
+'mots-c':{
+  pros:[
+    'Activates AMPK, improving glucose uptake and insulin sensitivity — an "exercise-mimetic" profile.',
+    'Defining 2015 study: prevented diet-induced obesity and insulin resistance in mice.',
+    'Circulating levels rise with exercise in humans, suggesting a natural metabolic role.',
+    'Enhanced exercise capacity in both young and aged animals, with additive effects to training.',
+    'Novel biology — a genuine mitochondrial-DNA-encoded signaling peptide.',
+  ],
+  cons:[
+    'Human evidence is early and context-dependent (effects differ by lean vs obese, and by sex).',
+    'No large human trials of MOTS-c administration as a therapy.',
+    'Circulating levels don\'t map cleanly onto "better metabolism" across all studies.',
+    'Not FDA-approved; described by anti-doping/medical sources as experimental.',
+    'Prohibited in sport; long-term human safety unknown.',
+  ],
+},
+'ss-31':{
+  pros:[
+    'FDA-approved (Sept 2025) — the only compound here to clear full regulatory review.',
+    'Precise mechanism: stabilizes cardiolipin to restore mitochondrial energy output.',
+    'Strong preclinical mitochondrial data (cardiac morphology, ischemia-reperfusion recovery).',
+    'Long-term open-label data showed sustained cardiac benefit in Barth syndrome.',
+    'Generally mild side-effect profile (injection-site reactions, headache) in trials.',
+  ],
+  cons:[
+    'Approval is narrow (Barth syndrome) and "accelerated" — confirmatory benefit still being established.',
+    'The pivotal trial FAILED its primary endpoints (6-min walk, fatigue) before the extension.',
+    'Broader anti-aging and heart-failure uses are investigational, not approved.',
+    'A useful reality check: even an approved mitochondrial peptide had a messy efficacy signal.',
+    'Effects in healthy people seeking "mitochondrial rejuvenation" are unstudied.',
+  ],
+},
+
+/* ---------- GROUP 4 — COGNITIVE ---------- */
+'semax':{
+  pros:[
+    'A registered, in-use pharmaceutical in Russia for stroke and cognitive indications.',
+    'Strongly and repeatedly upregulates BDNF (neuroplasticity) in animal studies.',
+    'Intranasal route gives relatively direct brain access; rapid onset.',
+    'Among the strongest neuroprotective signals of the studied nootropic peptides.',
+    'Decades of in-country use without major reported adverse effects.',
+  ],
+  cons:[
+    'Russian clinical data is NOT validated by large Western RCTs; much support is animal data.',
+    'No formal long-term Western safety studies exist.',
+    'Not approved for human or veterinary use in the US, UK, EU, Canada, or Australia.',
+    'Sold as a research compound only; purity and dosing unverified.',
+    '"Approved in Russia" is meaningful but not equivalent to FDA/EMA review.',
+  ],
+},
+'selank':{
+  pros:[
+    'Registered pharmaceutical in Russia; anxiolytic without strong sedation.',
+    'In a 62-patient trial, showed anxiolytic effect comparable to a benzodiazepine.',
+    'Claimed lower dependence/sedation profile than benzodiazepines.',
+    'Documented immunomodulatory properties (from its tuftsin origin).',
+    'Modulates BDNF and may improve stress-impaired cognition secondarily.',
+  ],
+  cons:[
+    'Clinical data is Russian and not replicated in large Western trials; much is animal data.',
+    'The "non-sedating, non-dependence" advantage is not confirmed by Western regulatory-grade trials.',
+    'No long-term Western safety studies.',
+    'Not approved in the US/UK/EU/Canada/Australia; research-compound status; purity unverified.',
+    'Optimal dosing and long-term effects not established.',
+  ],
+},
+
+/* ---------- GROUP 5 — SLEEP ---------- */
+'dsip':{
+  pros:[
+    'Naturally occurring; acts as a sleep MODULATOR rather than a sedative.',
+    'In disturbed sleepers, one study showed longer duration, better quality, fewer interruptions.',
+    'No daytime sedation reported; appears to normalize rather than force sleep.',
+    'Preclinical signals for neuroprotection, stress regulation, and motor recovery.',
+    'Over 50 years of study with no notable adverse signal in the (limited) human data.',
+  ],
+  cons:[
+    'After 50 years, its role even in sleep remains debated — results vary widely between labs.',
+    'Minimal effect in healthy (non-sleep-disturbed) people.',
+    'Insomnia-treatment studies have produced conflicting results; modern controlled trials are lacking.',
+    'Human safety database is thin and dated.',
+    'Not an approved sleep medication; research-compound status; purity unverified.',
+  ],
+},
+
+/* ---------- GROUP 6 — COSMETIC ---------- */
+'melanotan-ii':{
+  pros:[
+    'Does stimulate melanin and can darken skin (its intended cosmetic effect).',
+    'Originally conceived as a way to reduce UV exposure needed for tanning.',
+    'Central activity also drives libido effects some users report as desirable.',
+    'Appetite-suppressing effect in some users.',
+    '(These are the few points in its favor — the balance below is heavily weighted toward risk.)',
+  ],
+  cons:[
+    'Never approved by any regulator; halted in development over safety concerns.',
+    'Multiple agencies (FDA, Australia\'s TGA, UK) have issued explicit safety warnings.',
+    'Serious documented harms: rhabdomyolysis, kidney dysfunction/infarction, reports of brain swelling.',
+    'Darkens and multiplies moles — can MASK early skin cancer and delay detection.',
+    'Common: severe nausea, flushing, vomiting; priapism in men; products frequently impure/mislabeled.',
+    'Increased pigmentation does NOT protect against UV damage the way sunscreen does.',
+  ],
+},
+
+};
+
+/* merge pros/cons onto each peptide object by slug */
+PEPTIDES.forEach(p => {
+  const pc = PROSCONS[p.slug];
+  if (pc) { p.pros = pc.pros; p.cons = pc.cons; }
+});
+
+</script>
+<script>
+/* ============================================================
+   PEPTIDE INDEX — APP
+   ============================================================ */
+
+const REFERENCES = [
+  ['Teichman SL, et al. Prolonged stimulation of GH and IGF-I secretion by CJC-1295, a long-acting analog of GH-releasing hormone, in healthy adults. <em>J Clin Endocrinol Metab.</em> 2006;91(3):799–805.','https://pubmed.ncbi.nlm.nih.gov/16352683/'],
+  ['Ionescu M, Frohman LA. Pulsatile secretion of GH persists during continuous stimulation by CJC-1295. <em>J Clin Endocrinol Metab.</em> 2006;91(12):4792–7.',''],
+  ['Alba M, et al. Once-daily CJC-1295 normalizes growth in the GHRH knockout mouse. <em>Am J Physiol Endocrinol Metab.</em> 2006;291(6):E1290–4.','https://pubmed.ncbi.nlm.nih.gov/16822960/'],
+  ['Raun K, et al. Ipamorelin, the first selective growth hormone secretagogue. <em>Eur J Endocrinol.</em> 1998;139(5):552–61.','https://pubmed.ncbi.nlm.nih.gov/9849822/'],
+  ['Falutz J, et al. (pivotal Phase 3 tesamorelin trials in HIV-associated lipodystrophy); see FDA EGRIFTA approval documentation.',''],
+  ['Tesamorelin (Egrifta) — Spotlight review of pharmacology, efficacy and tolerability. <em>(Drugs/Adis review)</em> 2011.','https://pubmed.ncbi.nlm.nih.gov/22050344/'],
+  ['Body composition, hepatic fat, metabolic and safety outcomes of tesamorelin in HIV-associated lipodystrophy: meta-analysis of RCTs. <em>ScienceDirect</em>, 2026.',''],
+  ['Theratechnologies / U.S. FDA. Approval of EGRIFTA WR (tesamorelin F8). March 2025.',''],
+  ['Nass R, et al. Effects of an oral ghrelin mimetic (MK-677) on body composition and clinical outcomes in healthy older adults. <em>Ann Intern Med.</em> 2008.',''],
+  ['Adunsky A, et al. MK-0677 (ibutamoren) for patients recovering from hip fracture: Phase IIb RCT. <em>Arch Gerontol Geriatr.</em> 2011;53(2):183–9.',''],
+  ['Operation Supplement Safety (U.S. DoD) & FDA. Ibutamoren (MK-677) safety profile and congestive-heart-failure warning.','https://www.opss.org/article/performance-enhancing-substance-mk-677-ibutamoren'],
+  ['IGF-1 LR3 — structural/pharmacokinetic profile and IGF-1R signaling. <em>(Reference encyclopaedia / biochemical literature.)</em>','https://en.wikipedia.org/wiki/IGF-1_LR3'],
+  ['Chang CH, et al. The promoting effect of pentadecapeptide BPC 157 on tendon healing involves tendon outgrowth, cell survival, and cell migration. <em>J Appl Physiol.</em> 2011.','https://journals.physiology.org/doi/full/10.1152/japplphysiol.00945.2010'],
+  ['Sikiric P, et al. BPC 157 and standard angiogenic growth factors — tract healing, lessons from tendon, ligament, muscle and bone. <em>Curr Pharm Des.</em> 2018.',''],
+  ['Vasireddi N, et al. Emerging use of BPC-157 in orthopaedic sports medicine: a systematic review. <em>SAGE</em>, 2025.','https://journals.sagepub.com/doi/abs/10.1177/15563316251355551'],
+  ['Malinda KM, Goldstein AL, et al. Thymosin beta-4 accelerates wound healing. <em>J Invest Dermatol.</em> 1999.',''],
+  ['Bock-Marquette I, et al. Thymosin beta-4 activates ILK and promotes cardiac repair. <em>Nature.</em> 2004.',''],
+  ['Pickart L, Margolina A. Regenerative and protective actions of the GHK-Cu peptide in the light of new gene data. <em>Int J Mol Sci.</em> 2018 (PMC6073405).','https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4508379/'],
+  ['Maquart FX, et al. Stimulation of collagen synthesis in fibroblast cultures by the tripeptide-copper complex GHK-Cu²⁺. <em>FEBS Lett.</em> 1993.',''],
+  ['Dalmasso G, et al. PepT1-mediated tripeptide KPV uptake reduces intestinal inflammation. <em>Gastroenterology.</em> 2008.','https://www.gastrojournal.org/article/S0016-5085(07)01852-5/abstract'],
+  ['Kannengiesser K, Luger TA, et al. Melanocortin-derived tripeptide KPV has anti-inflammatory potential in murine models of IBD. <em>Inflamm Bowel Dis.</em> 2008;14(3):324–31.',''],
+  ['Khavinson VK, et al. Epitalon (AEDG) — telomerase activation in human somatic cells; pineal peptide longevity studies. <em>Bull Exp Biol Med</em> and related, 1998–2011.',''],
+  ['Lee C, et al. The mitochondrial-derived peptide MOTS-c promotes metabolic homeostasis and reduces obesity and insulin resistance. <em>Cell Metab.</em> 2015.','https://www.cell.com/article/S1550-4131(15)00061-3/fulltext'],
+  ['Kim SJ, et al. The mitochondrial-derived peptide MOTS-c regulates plasma metabolites and enhances insulin sensitivity. <em>Physiol Rep.</em> 2019 (PMC6640593).','https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6640593/'],
+  ['Reid Thompson W, et al. Phase 2/3 RCT + open-label extension evaluating elamipretide in Barth syndrome. <em>Genet Med.</em> 2021;23:471–8.','https://www.nature.com/articles/s41436-020-01006-8'],
+  ['Elamipretide: first cardiolipin-directed mitochondrial therapeutic for Barth syndrome — FDA accelerated approval (Sept 19, 2025). <em>(Review.)</em>','https://pubmed.ncbi.nlm.nih.gov/41260682/'],
+  ['Dolotov OV, et al. Semax, an ACTH(4–10) analog, upregulates BDNF mRNA in rat hippocampus. <em>Neurosci Lett.</em> 2006.',''],
+  ['Selank vs medazepam in generalized anxiety disorder; Selank GABAergic transcriptomic effects. <em>(Russian clinical & pharmacology literature.)</em>',''],
+  ['Schneider-Helmert D, Schoenenberger GA. The influence of synthetic DSIP on disturbed human sleep. <em>Brain Res Bull.</em> 1981.','https://pubmed.ncbi.nlm.nih.gov/7028502/'],
+  ['Delta sleep-inducing peptide — review of sleep-modulating role. <em>Eur J Anaesthesiol.</em> 2001.','https://journals.lww.com/ejanaesthesiology/fulltext/2001/07000/delta_sleep_inducing_peptide.1.aspx'],
+  ['Javed A, Brodell RT (2013) & Wensink D, et al. (2021) — reviews of melanotan and melanoma risk.','https://en.wikipedia.org/wiki/Melanotan_II'],
+  ['Therapeutic Goods Administration (Australia). Don\'t risk using tanning products containing melanotan. 2025.','https://www.tga.gov.au/news/blog/dont-risk-using-tanning-products-containing-melanotan'],
+  ['U.S. FDA — warnings on unapproved tanning injections (melanotan II); JAMA Dermatology (2014) melanoma case report.',''],
+];
+
+/* ---------- render sidebar nav ---------- */
+function renderNav(){
+  const nav = document.getElementById('nav');
+  let html = '';
+  GROUPS.forEach((g,i)=>{
+    html += `<div class="navgroup ${g.cls}">
+      <div class="gh"><span class="dot"></span>${g.title}</div>`;
+    PEPTIDES.filter(p=>p.group===g.id).forEach(p=>{
+      html += `<a data-slug="${p.slug}" onclick="go('home','${p.slug}')"><span class="hsh">#</span>${shortName(p.name)}</a>`;
+    });
+    html += `</div>`;
+  });
+  nav.innerHTML = html;
+}
+function shortName(n){ return n.toLowerCase().replace(/ \(.*\)/,'').replace(/ \/ .*/,''); }
+
+/* ---------- render catalog ---------- */
+function renderCatalog(){
+  const root = document.getElementById('catalog');
+  let html = '';
+  GROUPS.forEach(g=>{
+    html += `<div class="group-head" id="grp-${g.id}">
+      <div class="gnum">${g.num} — ${PEPTIDES.filter(p=>p.group===g.id).length} compounds</div>
+      <h3><span class="gdot" style="background:${g.color}"></span>${g.icon}&nbsp; ${g.title}</h3>
+      <p>${g.blurb}</p>
+    </div>`;
+
+    PEPTIDES.filter(p=>p.group===g.id).forEach(p=>{
+      const [tl,tc] = TIER_LABEL[p.tier];
+      html += `<article class="entry" id="pep-${p.slug}">
+        <div class="entry-top">
+          <div class="entry-id">
+            <div class="aka">${p.aka}</div>
+            <h4><span class="hsh">#</span>${p.name}</h4>
+          </div>
+          <div class="entry-badges">
+            <span class="badge ${tc}">${tl}</span>
+          </div>
+        </div>
+
+        <dl class="specs">
+          ${p.specs.map(s=>`<div><dt>${s[0]}</dt><dd>${s[1]}</dd></div>`).join('')}
+        </dl>
+
+        <p class="lead-p">${p.lead}</p>
+
+        <h5>Mechanism — how it works</h5>
+        <p>${p.mechanism}</p>
+
+        <h5>What the evidence shows</h5>
+        <ul class="findings">
+          ${p.findings.map(f=>`<li>${f.t}${f.s?`<span class="src">${f.s}</span>`:''}</li>`).join('')}
+        </ul>
+
+        <h5>The gaps — what is not known</h5>
+        <p>${p.gaps}</p>
+
+        ${(p.pros && p.cons) ? `
+        <div class="pc">
+          <div class="pc-col pc-pro">
+            <div class="pc-head"><span class="pc-sign">+</span> Potential benefits</div>
+            <ul>${p.pros.map(x=>`<li>${x}</li>`).join('')}</ul>
+          </div>
+          <div class="pc-col pc-con">
+            <div class="pc-head"><span class="pc-sign">–</span> Possible drawbacks</div>
+            <ul>${p.cons.map(x=>`<li>${x}</li>`).join('')}</ul>
+          </div>
+          <div class="pc-foot">Weight these against the evidence tier above — for several compounds the "benefits" are mechanistic or preclinical, while the drawbacks include real documented harms.</div>
+        </div>` : ''}
+
+        ${p.risk ? `<div class="callout ${p.risk.type==='warn'?'warn':p.risk.type==='note'?'note':''}">
+          <div class="ct">${p.risk.ct}</div>
+          <p>${p.risk.txt}</p>
+        </div>`:''}
+      </article>`;
+    });
+  });
+  root.innerHTML = html;
+}
+
+/* ---------- references ---------- */
+function renderRefs(){
+  const ol = document.getElementById('reflist');
+  ol.innerHTML = REFERENCES.map(r=>{
+    const link = r[1] ? ` <a href="${r[1]}" target="_blank" rel="noopener">↗</a>` : '';
+    return `<li>${r[0]}${link}</li>`;
+  }).join('');
+}
+
+/* ---------- view routing ---------- */
+function go(view, slug){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('show'));
+  const target = document.getElementById('view-'+view) || document.getElementById('view-home');
+  target.classList.add('show');
+  closeNav();
+
+  if(view==='home' && slug){
+    setTimeout(()=>{
+      const el = document.getElementById('pep-'+slug);
+      if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+      setActive(slug);
+    },60);
+  } else {
+    window.scrollTo({top:0,behavior:'smooth'});
+    if(view!=='home') setActive(null);
+  }
+}
+
+function setActive(slug){
+  document.querySelectorAll('#nav a').forEach(a=>{
+    a.classList.toggle('active', a.dataset.slug===slug);
+  });
+}
+
+/* ---------- scroll spy ---------- */
+function initSpy(){
+  const opts = {rootMargin:'-20% 0px -70% 0px', threshold:0};
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const slug = e.target.id.replace('pep-','');
+        setActive(slug);
+      }
+    });
+  }, opts);
+  document.querySelectorAll('.entry').forEach(el=>obs.observe(el));
+}
+
+/* ---------- mobile nav ---------- */
+function toggleNav(){
+  document.getElementById('aside').classList.toggle('open');
+  document.getElementById('scrim').classList.toggle('show');
+}
+function closeNav(){
+  document.getElementById('aside').classList.remove('open');
+  document.getElementById('scrim').classList.remove('show');
+}
+
+/* ---------- init ---------- */
+renderNav();
+renderCatalog();
+renderRefs();
+initSpy();
+
+</script>
+</body>
+</html>
